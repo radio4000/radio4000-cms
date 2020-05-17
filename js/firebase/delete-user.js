@@ -1,6 +1,6 @@
 import {
 	deleteUser
-} from './api.js'
+} from './api/index.js'
 
 const template = document.createElement('template')
 template.innerHTML = `
@@ -100,8 +100,5 @@ class DeleteUser extends HTMLElement {
 		this.$component.appendChild($deleteUser)
 	}
 }
-
-/* here as example; how to define a custom-element web component */
-customElements.define('delete-user', DeleteUser)
 
 export default DeleteUser

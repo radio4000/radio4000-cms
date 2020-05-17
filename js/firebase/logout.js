@@ -89,7 +89,4 @@ class FirebaseLogout extends HTMLElement {
 	}
 }
 
-/* here as example; how to define a custom-element web component */
-customElements.define('firebase-logout', FirebaseLogout)
-
 export default FirebaseLogout

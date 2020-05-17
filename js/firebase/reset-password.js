@@ -1,6 +1,6 @@
 import {
 	sendPasswordResetEmail
-} from './api.js'
+} from './api/index.js'
 
 const template = document.createElement('template')
 template.innerHTML = `

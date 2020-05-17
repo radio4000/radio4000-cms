@@ -1,6 +1,6 @@
 import {
 	sendVerificationEmail
-} from './api.js'
+} from './api/index.js'
 
 const template = document.createElement('template')
 

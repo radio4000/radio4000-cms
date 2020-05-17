@@ -3,7 +3,7 @@ import notify from '../notification/index.js'
 import {
 	initFirebaseApp,
 	registerUser
-} from './api.js'
+} from './api/index.js'
 
 const template = document.createElement('template')
 
@@ -94,8 +94,5 @@ class FirebaseRegister extends HTMLElement {
 		this.$component.appendChild(form)
 	}
 }
-
-/* here as example; how to define a custom-element web component */
-customElements.define('firebase-register', FirebaseRegister)
 
 export default FirebaseRegister

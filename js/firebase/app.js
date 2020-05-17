@@ -1,7 +1,7 @@
 import {
     initFirebaseApp,
     loginUser
-} from './api.js'
+} from './api/index.js'
 
 const template = document.createElement('template')
 
@@ -92,8 +92,5 @@ class FirebaseApp extends HTMLElement {
 	this.dispatchEvent(event)
     }
 }
-
-/* here as example; how to define a custom-element web component */
-customElements.define('firebase-app', FirebaseApp)
 
 export default FirebaseApp

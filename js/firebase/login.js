@@ -2,7 +2,7 @@ import notify from '../notification/index.js'
 
 import {
 	loginUser
-} from './api.js'
+} from './api/index.js'
 
 
 const template = document.createElement('template')
@@ -103,8 +103,5 @@ class FirebaseLogin extends HTMLElement {
 		this.$component.appendChild(form)
 	}
 }
-
-/* here as example; how to define a custom-element web component */
-customElements.define('firebase-login', FirebaseLogin)
 
 export default FirebaseLogin

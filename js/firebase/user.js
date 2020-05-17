@@ -1,7 +1,7 @@
 import {
 	initFirebaseApp,
 	updateUserEmail
-} from './api.js'
+} from './api/index.js'
 import VerifyEmail from './verify-email.js'
 import ResetPassword from './reset-password.js'
 import DeleteUser from './delete-user.js'
@@ -132,8 +132,5 @@ class FirebaseUser extends HTMLElement {
 		this.$component.appendChild($listButtons)
 	}
 }
-
-/* here as example; how to define a custom-element web component */
-customElements.define('firebase-user', FirebaseUser)
 
 export default FirebaseUser

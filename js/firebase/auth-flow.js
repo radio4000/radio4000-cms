@@ -1,6 +1,6 @@
 import {
 	loginUser
-} from './api.js'
+} from './api/index.js'
 
 import Login from './login.js'
 import Register from './register.js'
@@ -113,8 +113,5 @@ class AuthFlow extends HTMLElement {
 		}
 	}
 }
-
-/* here as example; how to define a custom-element web component */
-customElements.define('auth-flow', AuthFlow)
 
 export default AuthFlow
