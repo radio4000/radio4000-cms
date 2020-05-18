@@ -7,9 +7,7 @@ const firebaseConfig = {
   'messaging-sender-id': '1033288568489',
   'app-id': '1:1033288568489:web:1ca81b0e79dc4f4cbbe3b8',
 	'firebase-auth': true,
-	'firebase-realtime': true,
-	'firebase-firestore': true,
-	'firebase-functions': true
+	'firebase-realtime': true
 }
 
 if (firebaseConfig) {
