@@ -5,4 +5,5 @@ radio4000-player {
 /* superseed defaults */
 radio4000-cms radio4000-player {
 		height: 100%;
+		flex-grow: 1;
 }

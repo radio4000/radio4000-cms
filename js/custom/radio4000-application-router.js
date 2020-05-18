@@ -7,6 +7,7 @@ class ApplicationRouter extends HTMLElement {
 	}
 	connectedCallback() {
 		this.defineRoutes()
+		/* transition to current route when loaded */
 		page(window.location.pathname)
 	}
 
@@ -25,12 +26,12 @@ class ApplicationRouter extends HTMLElement {
 		$latestChannels.setAttribute('model-name', 'channels')
 		$latestChannels.setAttribute('limit', 10)
 		this.innerHTML = ``
-		this.appendChild($latestChannels)
+		this.append($latestChannels)
 	}
 	renderAccountPage() {
 		let $authFlow = document.createElement('auth-flow')
 		this.innerHTML = ``
-		this.appendChild($authFlow)
+		this.append($authFlow)
 	}
 }
 

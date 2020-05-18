@@ -76,6 +76,7 @@ class FirebaseUser extends HTMLElement {
 		if ($firebaseApp) {
 			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
 			$firebaseApp.removeEventListener('userLoggedIn', this.handleUser)
+			this.shadowRoot.removeEventListener('userSubmitFormUpdateEmail', this.handleUserEmail)
 		}
 	}
 

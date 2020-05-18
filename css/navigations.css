@@ -2,7 +2,7 @@ nav-main {
 	display: flex;
 	flex-direction: column;
 	z-index: 1;
-	margin-right:
+	margin-right: var(--unit-size--tiny);
 }
 
 nav-item a {

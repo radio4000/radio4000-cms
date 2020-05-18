@@ -49,9 +49,9 @@ class FirebaseRegister extends HTMLElement {
 	disconnectedCallback() {
 		const $firebaseApp = document.querySelector('firebase-app')
 		if ($firebaseApp) {
-			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
-			$firebaseApp.removeEventListener('userLoggedIn', this.handleUserLoggedIn)
-			this.shadowRoot.addEventListener('userSubmitFormEmailPassword', this.handleUserRegister)
+			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady, true)
+			$firebaseApp.removeEventListener('userLoggedIn', this.handleUserLoggedIn, true)
+			this.shadowRoot.removeEventListener('userSubmitFormEmailPassword', this.handleUserRegister, true)
 		}
 	}
 

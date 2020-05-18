@@ -17,7 +17,6 @@ template.innerHTML = `
 `
 
 class ListModels extends HTMLElement {
-
 	constructor() {
 		super()
 		this.attachShadow({
@@ -36,7 +35,6 @@ class ListModels extends HTMLElement {
 		} else {
 			this[name] = newValue
 		}
-		this.connectDatabase()
 	}
 
 	connectedCallback() {
@@ -53,14 +51,6 @@ class ListModels extends HTMLElement {
 			this.limit = limitNumber
 		}
 
-		this.connectDatabase()
-	}
-
-	disconnectedCallback = () => {
-		this.disconnectDatabase()
-	}
-
-	connectDatabase = () => {
 		if (window.firebase) {
 			this.handleDatabaseReady({
 				detail: window.firebase
@@ -69,11 +59,11 @@ class ListModels extends HTMLElement {
 
 		const $firebaseApp = document.querySelector('firebase-app')
 		if ($firebaseApp) {
-			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
+			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady)
 		}
 	}
 
-	disconnectDatabase = () => {
+	disconnectedCallback = () => {
 		const $firebaseApp = document.querySelector('firebase-app')
 		if ($firebaseApp) {
 			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
