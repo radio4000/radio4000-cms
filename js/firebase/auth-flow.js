@@ -47,6 +47,16 @@ class AuthFlow extends HTMLElement {
 
   connectedCallback() {
 		const $firebaseApp = document.querySelector('firebase-app')
+
+		if (window.firebase) {
+			this.handleDatabaseReady({
+				detail: window.firebase
+			})
+			this.handleUserLoggedIn({
+				detail: window.firebase.auth().currentUser
+			})
+		}
+
 		if ($firebaseApp) {
 			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
 			$firebaseApp.addEventListener('userLoggedIn', this.handleUserLoggedIn, false)

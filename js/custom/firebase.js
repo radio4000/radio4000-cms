@@ -27,13 +27,16 @@ if (isDevelopment()) {
   }
 }
 
-if (firebaseConfig) {
-  const $firebaseApp = document.querySelector('firebase-app')
-  if ($firebaseApp) {
+const buildFirebaseDatabase = (config) => {
+	let $firebaseApp = document.createElement('firebase-app')
+	if ($firebaseApp) {
 		Object.keys(firebaseConfig).forEach(key => {
 	    $firebaseApp.setAttribute(key, firebaseConfig[key])
 		})
   }
+	return $firebaseApp
 }
 
-export default {}
+export {
+	buildFirebaseDatabase
+}

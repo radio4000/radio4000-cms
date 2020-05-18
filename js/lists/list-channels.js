@@ -6,6 +6,7 @@ class ListChannels extends ListModels {
 		super()
 		this.setAttribute('model-name', 'channels')
 	}
+
 	render() {
 		const $component = this.shadowRoot.querySelector('.Component')
 
@@ -22,6 +23,7 @@ class ListChannels extends ListModels {
 				title && $modelItem.setAttribute('title', title)
 				title && $modelItem.setAttribute('slug', slug)
 				id && $modelItem.setAttribute('channel-id', id)
+				console.log('render channels, $component, list-item-channel', $component, $modelItem)
 				$component.append($modelItem)
 			})
 		}

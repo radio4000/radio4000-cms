@@ -26,9 +26,21 @@ class ListModels extends HTMLElement {
 		this.shadowRoot.appendChild(template.content.cloneNode(true))
 	}
 
+	static get observedAttributes() {
+		return ['model-name']
+	}
+
+	attributeChangedCallback(name, oldValue, newValue) {
+		if (name === 'model-name') {
+			this.modelName = newValue
+		} else {
+			this[name] = newValue
+		}
+		this.connectDatabase()
+	}
+
 	connectedCallback() {
 		this.modelName = this.getAttribute('model-name') || ''
-
 		let limit = this.getAttribute('limit')
 		let limitNumber
 		try {
@@ -41,7 +53,14 @@ class ListModels extends HTMLElement {
 			this.limit = limitNumber
 		}
 
+		this.connectDatabase()
+	}
 
+	disconnectedCallback = () => {
+		this.disconnectDatabase()
+	}
+
+	connectDatabase = () => {
 		if (window.firebase) {
 			this.handleDatabaseReady({
 				detail: window.firebase
@@ -51,6 +70,13 @@ class ListModels extends HTMLElement {
 		const $firebaseApp = document.querySelector('firebase-app')
 		if ($firebaseApp) {
 			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
+		}
+	}
+
+	disconnectDatabase = () => {
+		const $firebaseApp = document.querySelector('firebase-app')
+		if ($firebaseApp) {
+			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
 		}
 	}
 
