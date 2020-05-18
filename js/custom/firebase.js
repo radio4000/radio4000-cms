@@ -15,13 +15,13 @@ if (isDevelopment()) {
 	}
 } else {
 	firebaseConfig = {
-    apiKey: "AIzaSyA6SVd2hS197y4LmWJoTcv4FZJ9y47JWqs",
-    authDomain: "radio4000.firebaseapp.com",
-    databaseURL: "https://radio4000.firebaseio.com",
-    projectId: "firebase-radio4000",
-    storageBucket: "firebase-radio4000.appspot.com",
-    messagingSenderId: "561286102640",
-    appId: "1:561286102640:web:06b167c1231dc1729afeb5"
+    'apiKey': "AIzaSyA6SVd2hS197y4LmWJoTcv4FZJ9y47JWqs",
+    'auth-domain': "radio4000.firebaseapp.com",
+    'database-url': "https://radio4000.firebaseio.com",
+    'project-id': "firebase-radio4000",
+    'storage-bucket': "firebase-radio4000.appspot.com",
+    'messaging-sender-id': "561286102640",
+    'app-id': "1:561286102640:web:06b167c1231dc1729afeb5"
   }
 }
 
