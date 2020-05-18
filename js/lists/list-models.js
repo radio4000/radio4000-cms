@@ -29,6 +29,19 @@ class ListModels extends HTMLElement {
 	connectedCallback() {
 		this.modelName = this.getAttribute('model-name') || ''
 
+		let limit = this.getAttribute('limit')
+		let limitNumber
+		try {
+			limitNumber = Number(limit)
+		} catch(error) {
+			limitNumber = null
+		}
+
+		if (limitNumber && typeof limitNumber === 'number') {
+			this.limit = limitNumber
+		}
+
+
 		if (window.firebase) {
 			this.handleDatabaseReady({
 				detail: window.firebase
@@ -49,7 +62,13 @@ class ListModels extends HTMLElement {
 		} catch (error) {
 			console.log('Error getting model', error)
 		}
-		this.model = latestModels
+
+		if (this.limit && typeof this.limit === 'number') {
+			this.model = latestModels.slice(0, this.limit)
+		} else {
+			this.model = latestModels
+		}
+
 		this.render()
 	}
 
