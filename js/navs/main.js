@@ -38,7 +38,7 @@ class NavMain extends HTMLElement {
 			href: '/account'
 		}
 	]
-	
+
 	constructor() {
 		super()
 		this.attachShadow({
@@ -48,17 +48,22 @@ class NavMain extends HTMLElement {
 	}
 
 	connectedCallback() {
+		this.baseUrl = this.getAttribute('base-url')
 		this.render()
 	}
 
 	render() {
 		const $component = this.shadowRoot.querySelector('nav')
 
+		const buildHref = (itemHref) => {
+			return this.baseUrl + itemHref
+		}
+
 		this.nav.forEach(navItem => {
 			let $navItem = document.createElement('nav-item')
 			let $link = document.createElement('a')
-			$link.innerText = navItem.id || navItem.title
-			$link.href = navItem.href
+			$link.innerText = navItem.title
+			$link.href = buildHref(navItem.href)
 
 			$navItem.append($link)
 			$component.append($navItem)

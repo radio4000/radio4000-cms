@@ -11,10 +11,12 @@ const firebaseConfig = {
 }
 
 if (firebaseConfig) {
-  const $app = document.querySelector('firebase-app')
-  if ($app) {
+  const $firebaseApp = document.querySelector('firebase-app')
+  if ($firebaseApp) {
 		Object.keys(firebaseConfig).forEach(key => {
-	    $app.setAttribute(key, firebaseConfig[key])
+	    $firebaseApp.setAttribute(key, firebaseConfig[key])
 		})
   }
 }
+
+export default {}
