@@ -1,0 +1,8 @@
+radio4000-player {
+	max-width: 30rem;
+}
+
+/* superseed defaults */
+radio4000-cms radio4000-player {
+		height: 100%;
+}

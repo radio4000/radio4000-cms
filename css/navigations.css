@@ -1,0 +1,15 @@
+nav-main {
+	display: flex;
+	flex-direction: column;
+	z-index: 1;
+	margin-right:
+}
+
+nav-item a {
+	padding: var(--padding-nav-item);
+	display: flex;
+}
+
+nav-main nav-item a {
+	text-decoration: none;
+}

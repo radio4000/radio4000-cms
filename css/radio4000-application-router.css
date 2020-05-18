@@ -1,0 +1,12 @@
+radio4000-cms {
+	display: flex;
+	height: 100%;
+}
+
+radio4000-application-router {
+	display: flex;
+	flex-grow: 1;
+	padding: var(--padding);
+	overflow-y: scroll;
+	margin-right: var(--unit-size--tiny);
+}
