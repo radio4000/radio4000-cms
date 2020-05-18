@@ -1,5 +1,5 @@
 const devServerUrl = 'http://localhost:5000'
-const prodServerUrl = 'https://internet4000.gitlab.io/radio4000-cms/account'
+const prodServerUrl = 'https://internet4000.gitlab.io/radio4000-cms'
 
 const isDevelopment = () => {
 	return window.location.origin.startsWith(devServerUrl)
@@ -10,7 +10,7 @@ const isProduction = () => {
 }
 
 let siteUrl
-if (isDevelopment) {
+if (isDevelopment()) {
 	siteUrl = devServerUrl
 } else {
 	siteUrl = prodServerUrl
