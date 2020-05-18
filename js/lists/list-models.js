@@ -44,7 +44,12 @@ class ListModels extends HTMLElement {
 
 	handleDatabaseReady = async ({detail}) => {
 		this.firebase = detail
-		const latestModels = await onModels(this.firebase, this.model)
+		let latestModels
+		try {
+			latestModels = await onModels(this.firebase, this.model)
+		} catch (error) {
+			console.log('Error getting model', error)
+		}
 		this.model = latestModels
 		this.render()
 	}

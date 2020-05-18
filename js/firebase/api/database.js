@@ -4,12 +4,11 @@ import { serializeList } from './serializer.js'
 const onModels = (firebaseInstance, modelType = '' ) => {
 	if (!firebaseInstance || !modelType) return
 
-	return new Promise((resolv, reject) => {
+	return new Promise((resolve, reject) => {
 		const ref = firebaseInstance.database().ref(`/${modelType}`)
 		ref.on('value', (dataSnapshot) => {
 			const data = serializeList(dataSnapshot)
-			resolv(data)
-			console.log(data)
+			resolve(data)
 		})
 	})
 }
