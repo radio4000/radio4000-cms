@@ -1,12 +1,16 @@
 import page from "//unpkg.com/page/page.mjs"
 
-page('/account', function(){
-  console.log('yolo')
-});
+page.configure({window:window})
+
+page('/account', () => {
+	console.log('account')
+})
+
+page('/', () => {
+	console.log('home')
+})
 
 const Router = {}
-
-console.log('router')
 
 export {
 	page

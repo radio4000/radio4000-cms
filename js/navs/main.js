@@ -82,8 +82,7 @@ class NavMain extends HTMLElement {
 			if (typeof page === 'function') {
 				$link.onclick = event => {
 					event.preventDefault()
-					console.log('click')
-					page($link.href).bind(this)
+					page(navItem.href)
 				}
 			}
 
