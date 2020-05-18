@@ -1,0 +1,11 @@
+const serializeList = (dataSnapshot) => {
+	const values = dataSnapshot.val()
+	const sValues = Object.entries(values).map((entry) => {
+		const [id, item] = entry
+		item.id = id
+		return item
+	})
+	return sValues
+}
+
+export { serializeList }

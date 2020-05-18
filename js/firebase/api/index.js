@@ -1,4 +1,5 @@
 export { initFirebaseApp } from './init.js'
+
 export {
     registerUser,
     loginUser,
@@ -7,3 +8,7 @@ export {
     sendVerificationEmail,
     sendPasswordResetEmail,
 } from './auth.js'
+
+export {
+    onModels,
+} from './database.js'
