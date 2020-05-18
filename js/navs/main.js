@@ -30,7 +30,7 @@ template.innerHTML = `
 class NavMain extends HTMLElement {
 	nav = [
 		{
-			title: 'Latest Channels',
+			title: 'Home',
 			href: '/'
 		},
 		{
@@ -47,6 +47,17 @@ class NavMain extends HTMLElement {
 		this.shadowRoot.appendChild(template.content.cloneNode(true))
 	}
 
+	static get observedAttributes() {
+		return ['base-url']
+	}
+
+	attributeChangedCallback(name, oldValue, newValue) {
+		if (name === 'base-url') {
+			this.baseUrl = newValue
+		}
+		this[name] = newValue
+	}
+
 	connectedCallback() {
 		this.baseUrl = this.getAttribute('base-url')
 		this.render()
@@ -54,6 +65,7 @@ class NavMain extends HTMLElement {
 
 	render() {
 		const $component = this.shadowRoot.querySelector('nav')
+		$component.innerHTML = ''
 
 		const buildHref = (itemHref) => {
 			return this.baseUrl + itemHref
