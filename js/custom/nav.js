@@ -1,14 +1,7 @@
-const devServerUrl = 'http://localhost:5000'
-const prodServerUrl = 'https://internet4000.gitlab.io/radio4000-cms/account'
+import { siteUrl } from './env.js'
 
 const navMainConfig = {
-	'base-url': ''
-}
-
-if (window.location.origin === devServerUrl) {
-	navMainConfig['base-url'] = devServerUrl
-} else {
-	navMainConfig['base-url'] = prodServerUrl
+	'base-url': siteUrl
 }
 
 if (navMainConfig) {
