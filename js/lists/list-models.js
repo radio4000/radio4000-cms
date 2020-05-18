@@ -17,7 +17,6 @@ template.innerHTML = `
 `
 
 class ListModels extends HTMLElement {
-	model = []
 
 	constructor() {
 		super()
@@ -28,7 +27,7 @@ class ListModels extends HTMLElement {
 	}
 
 	connectedCallback() {
-		this.model = this.getAttribute('model') || ''
+		this.modelName = this.getAttribute('model-name') || ''
 
 		if (window.firebase) {
 			this.handleDatabaseReady({
@@ -46,7 +45,7 @@ class ListModels extends HTMLElement {
 		this.firebase = detail
 		let latestModels
 		try {
-			latestModels = await onModels(this.firebase, this.model)
+			latestModels = await onModels(this.firebase, this.modelName)
 		} catch (error) {
 			console.log('Error getting model', error)
 		}
@@ -61,14 +60,12 @@ class ListModels extends HTMLElement {
 			this.model.forEach(item => {
 				let jobUrl
 				const {
-					id,
 					title
 				} = item
 
 				let $modelItem = document.createElement('list-item')
 
 				title && $modelItem.setAttribute('title', title)
-				id && $modelItem.setAttribute('model-id', id)
 				$component.append($modelItem)
 			})
 		}

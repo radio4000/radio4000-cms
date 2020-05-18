@@ -1,3 +1,5 @@
+import './list-item.js'
+
 const template = document.createElement('template')
 
 template.innerHTML = `
