@@ -1,9 +1,10 @@
-import Custom from './custom/index.js'
+import './custom/index.js'
 
-import Firebase from './firebase/index.js'
-import Forms from './forms/index.js'
-import Lists from './lists/index.js'
+import './firebase/index.js'
+import './forms/index.js'
+import './lists/index.js'
 
-import Navs from './navs/index.js'
+import './router/index.js'
+import './navs/index.js'
 
 export default {}

@@ -1,3 +1,5 @@
+import { page } from '../router/index.js'
+
 const template = document.createElement('template')
 
 template.innerHTML = `
@@ -75,7 +77,15 @@ class NavMain extends HTMLElement {
 			let $navItem = document.createElement('nav-item')
 			let $link = document.createElement('a')
 			$link.innerText = navItem.title
+
 			$link.href = buildHref(navItem.href)
+			if (typeof page === 'function') {
+				$link.onclick = event => {
+					event.preventDefault()
+					console.log('click')
+					page($link.href).bind(this)
+				}
+			}
 
 			$navItem.append($link)
 			$component.append($navItem)
