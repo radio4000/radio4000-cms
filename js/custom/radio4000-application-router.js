@@ -1,4 +1,5 @@
 import {page} from '../router/index.js'
+import {sitePathname} from './env.js'
 
 class ApplicationRouter extends HTMLElement {
 	constructor() {
@@ -11,6 +12,11 @@ class ApplicationRouter extends HTMLElement {
 	}
 
 	defineRoutes = () => {
+		/* if we have a router installed, and path-name */
+		if (typeof page === 'function' && sitePathname) {
+			page.base(this.sitePathname)
+		}
+
 		page('/', () => {
 			this.renderHomePage()
 		})

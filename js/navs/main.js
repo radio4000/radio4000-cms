@@ -1,5 +1,4 @@
 import { page } from '../router/index.js'
-import { camelCase } from '../utils/index.js'
 
 class NavMain extends HTMLElement {
 	nav = [
@@ -13,21 +12,8 @@ class NavMain extends HTMLElement {
 		}
 	]
 
-	static get observedAttributes() {
-		return ['site-pathname']
-	}
-
-	attributeChangedCallback(name, oldValue, newValue) {
-		this[camelCase(name)] = newValue
-	}
-
 	connectedCallback() {
 		this.sitePathname = this.getAttribute('site-pathname')
-
-		/* if we have a router installed, and path-name */
-		if (typeof page === 'function' && this.sitePathname) {
-			page.base(this.sitePathname)
-		}
 		this.render()
 	}
 
