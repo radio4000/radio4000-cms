@@ -9,7 +9,28 @@ template.innerHTML = `
 			--color-notification-background: lightgray;
 			--color-notifications-background: transparent;
 		}
-		:host([fixed]) {
+		:host([position="top-left"]) {
+			z-index: 1;
+			position: fixed;
+			top: 0;
+			left: 0;
+			background-color: var(--color-notifications-background)
+		}
+		:host([position="top-right"]) {
+			z-index: 1;
+			position: fixed;
+			top: 0;
+			right: 0;
+			background-color: var(--color-notifications-background)
+		}
+		:host([position="bottom-left"]) {
+			z-index: 1;
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			background-color: var(--color-notifications-background)
+		}
+		:host([position="bottom-right"]) {
 			z-index: 1;
 			position: fixed;
 			bottom: 0;

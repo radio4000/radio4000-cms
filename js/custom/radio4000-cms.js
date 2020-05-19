@@ -24,6 +24,9 @@ class Radio4000Cms extends HTMLElement {
 		const $firebaseDatabase = this.buildFirebaseDatabase()
 		$firebaseDatabase.hidden = true
 
+		const $notificationSystem = document.createElement('notification-system')
+		$notificationSystem.setAttribute('position', 'bottom-left')
+
 		const $applicationRouter = document.createElement('radio4000-application-router')
 
 		const $navMain = document.createElement('nav-main')
@@ -33,6 +36,7 @@ class Radio4000Cms extends HTMLElement {
 		$player.channelSlug = 'ko002'
 
 		this.append($firebaseDatabase)
+		this.append($notificationSystem)
 		this.append($navMain)
 		this.append($applicationRouter)
 		this.append($player)

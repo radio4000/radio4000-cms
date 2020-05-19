@@ -1,10 +1,16 @@
+import './system.js'
+
+const notifyFallback = (message) => {
+	console.info('Notification:', message)
+}
+
 export default (message) => {
-	const ns = document.querySelector('notification-system')
-	let notify = ns.notify
-	if (typeof notify !== 'function') {
-		notify = () => {
-			console.info
-		}
+	let notify = notifyFallback
+	const notificationSystem = document.querySelector('notification-system')
+
+	if (notificationSystem && typeof notificationSystem.notify === 'function') {
+		notify = notificationSystem.notify
 	}
+
 	return notify(message)
 }
