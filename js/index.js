@@ -1,5 +1,6 @@
 import './custom/index.js'
 
+import './utils/index.js'
 import './firebase/index.js'
 import './forms/index.js'
 import './lists/index.js'

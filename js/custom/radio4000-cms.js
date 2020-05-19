@@ -1,5 +1,5 @@
 import {buildFirebaseDatabase} from './firebase.js'
-import { siteUrl } from './env.js'
+import { siteUrl, sitePathname } from './env.js'
 
 class Radio4000Cms extends HTMLElement {
 	constructor() {
@@ -16,7 +16,8 @@ class Radio4000Cms extends HTMLElement {
 		const $applicationRouter = document.createElement('radio4000-application-router')
 
 		const $navMain = document.createElement('nav-main')
-		$navMain.setAttribute('base-url', siteUrl)
+		$navMain.setAttribute('site-url', siteUrl)
+		$navMain.setAttribute('site-pathname', sitePathname)
 
 		const $player = document.createElement('radio4000-player')
 		$player.channelSlug = 'ko002'
