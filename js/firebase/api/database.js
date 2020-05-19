@@ -1,4 +1,7 @@
-import { serializeList } from './serializer.js'
+import {
+	serializeList,
+	serializeItem
+} from './serializer.js'
 
 /* firebase auth, user things */
 const onModels = (firebaseInstance, modelType = '' ) => {
@@ -13,6 +16,34 @@ const onModels = (firebaseInstance, modelType = '' ) => {
 	})
 }
 
+const onModel = (firebaseInstance, modelType = '', modelId = '') => {
+	if (!firebaseInstance || !modelType) return
+
+	return new Promise((resolve, reject) => {
+		const ref = firebaseInstance
+			.database().ref(`/${modelType}/${modelId}`)
+
+		ref.on('value', (dataSnapshot) => {
+			const data = serializeItem(dataSnapshot)
+			resolve(data)
+		})
+	})
+}
+
+const onModelQuery = (firebaseInstance, modelType = '', modelSlug = '') => {
+	if (!firebaseInstance || !modelType) return
+
+	return new Promise((resolve, reject) => {
+		const ref = firebaseInstance.database().ref(`/${modelType}`)
+		ref.orderByChild('slug').equalTo(modelSlug).on('value', (dataSnapshot) => {
+			const data = serializeList(dataSnapshot)[0]
+			resolve(data)
+		})
+	})
+}
+
 export {
   onModels,
+	onModel,
+	onModelQuery
 }

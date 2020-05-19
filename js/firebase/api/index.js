@@ -10,5 +10,7 @@ export {
 } from './auth.js'
 
 export {
-    onModels,
+  onModels,
+	onModel,
+	onModelQuery
 } from './database.js'

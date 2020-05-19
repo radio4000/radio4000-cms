@@ -1,5 +1,7 @@
 import {page} from '../router/index.js'
 import {sitePathname} from './env.js'
+import './radio4000-channel-router.js'
+import './radio4000-channels.js'
 
 class ApplicationRouter extends HTMLElement {
 	constructor() {
@@ -24,19 +26,32 @@ class ApplicationRouter extends HTMLElement {
 		page('/account', () => {
 			this.renderAccountPage()
 		})
+
+		page('/:channel', (context) => {
+			const {channel} = context.params
+			if (channel) {
+				this.renderChannelPage(channel)
+			}
+		})
 	}
 
 	renderHomePage() {
-		let $latestChannels = document.createElement('list-channels')
+		this.innerHTML = ``
+		let $latestChannels = document.createElement('radio4000-channels')
 		$latestChannels.setAttribute('model-name', 'channels')
 		$latestChannels.setAttribute('limit', 10)
-		this.innerHTML = ``
 		this.append($latestChannels)
 	}
 	renderAccountPage() {
-		let $authFlow = document.createElement('auth-flow')
 		this.innerHTML = ``
+		let $authFlow = document.createElement('auth-flow')
 		this.append($authFlow)
+	}
+	renderChannelPage(channelSlug) {
+		this.innerHTML = ``
+		let $channelRouter = document.createElement('radio4000-channel-router')
+		$channelRouter.setAttribute('slug', channelSlug)
+		this.append($channelRouter)
 	}
 }
 

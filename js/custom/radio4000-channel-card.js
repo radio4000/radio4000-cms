@@ -1,4 +1,4 @@
-class ListItemChannel extends HTMLElement {
+class Radio4000ChannelCard extends HTMLElement {
 	connectedCallback() {
 		this.channelId = this.getAttribute('channel-id') || ''
 		this.title = this.getAttribute('title') || ''
@@ -10,7 +10,10 @@ class ListItemChannel extends HTMLElement {
 		const $component = this
 
 		let $modelItem = document.createElement('p')
-		$modelItem.innerText = this.title
+
+		let $link = document.createElement('a')
+		$link.href = `/${this.slug}`
+		$link.innerText = this.title
 
 		let $button = document.createElement('button')
 		$button.innerText = 'play'
@@ -19,10 +22,13 @@ class ListItemChannel extends HTMLElement {
 			const $r4p = document.querySelector('radio4000-player')
 			$r4p.channelId = this.channelId
 		}
+		$modelItem.append($link)
 		$modelItem.append($button)
 
 		$component.append($modelItem)
 	}
 }
 
-export default ListItemChannel
+customElements.define('radio4000-channel-card', Radio4000ChannelCard)
+
+export default Radio4000ChannelCard

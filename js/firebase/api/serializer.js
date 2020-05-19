@@ -8,4 +8,11 @@ const serializeList = (dataSnapshot) => {
 	return sValues
 }
 
-export { serializeList }
+const serializeItem = (dataSnapshot) => {
+	return dataSnapshot
+}
+
+export {
+	serializeList,
+	serializeItem
+}

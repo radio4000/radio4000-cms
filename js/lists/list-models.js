@@ -1,3 +1,5 @@
+import {camelCase} from '../utils/index.js'
+
 import {
 	onModels
 } from '../firebase/api/index.js'
@@ -8,11 +10,7 @@ class ListModels extends HTMLElement {
 	}
 
 	attributeChangedCallback(name, oldValue, newValue) {
-		if (name === 'model-name') {
-			this.modelName = newValue
-		} else {
-			this[name] = newValue
-		}
+		this[camelCase(name)] = newValue
 	}
 
 	connectedCallback() {

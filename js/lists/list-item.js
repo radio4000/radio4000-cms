@@ -1,4 +1,4 @@
-import './list-item.js'
+import './list-model.js'
 
 const template = document.createElement('template')
 
