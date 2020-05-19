@@ -1,4 +1,4 @@
-nav-main {
+radio4000-nav-main {
 	display: flex;
 	flex-direction: column;
 	z-index: 1;
@@ -10,6 +10,6 @@ nav-item a {
 	display: flex;
 }
 
-nav-main nav-item a {
+radio4000-nav-main nav-item a {
 	text-decoration: none;
 }
