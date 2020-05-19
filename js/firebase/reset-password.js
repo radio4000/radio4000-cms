@@ -1,6 +1,9 @@
+import '../forms/form-update-email.js'
+
 import {
 	sendPasswordResetEmail
 } from './api/index.js'
+
 
 const template = document.createElement('template')
 template.innerHTML = `

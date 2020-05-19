@@ -1,4 +1,5 @@
 import notify from '../notification/index.js'
+import '../forms/form-email-password.js'
 
 import {
 	loginUser
@@ -103,5 +104,7 @@ class FirebaseLogin extends HTMLElement {
 		this.$component.appendChild(form)
 	}
 }
+
+customElements.define('firebase-login', FirebaseLogin)
 
 export default FirebaseLogin

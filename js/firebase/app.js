@@ -104,4 +104,6 @@ class FirebaseApp extends HTMLElement {
   }
 }
 
+customElements.define('firebase-app', FirebaseApp)
+
 export default FirebaseApp

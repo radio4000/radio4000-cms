@@ -1,6 +1,8 @@
 import {firebaseConfig} from './env.js'
 import './radio4000-application-router.js'
+import './radio4000-nav-main.js'
 import './radio4000-player-container.js'
+import '../firebase/app.js'
 
 class Radio4000Cms extends HTMLElement {
 	constructor() {
@@ -29,7 +31,7 @@ class Radio4000Cms extends HTMLElement {
 
 		const $applicationRouter = document.createElement('radio4000-application-router')
 
-		const $navMain = document.createElement('nav-main')
+		const $navMain = document.createElement('radio4000-nav-main')
 
 		const $player = document.createElement('radio4000-player-container')
 		$player.channelSlug = 'ko002'

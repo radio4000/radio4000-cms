@@ -124,4 +124,6 @@ class AuthFlow extends HTMLElement {
 	}
 }
 
+customElements.define('auth-flow', AuthFlow)
+
 export default AuthFlow

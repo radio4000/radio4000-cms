@@ -1,4 +1,5 @@
 import notify from '../notification/index.js'
+import '../forms/form-email-password.js'
 
 import {
 	initFirebaseApp,
@@ -94,5 +95,7 @@ class FirebaseRegister extends HTMLElement {
 		this.$component.appendChild(form)
 	}
 }
+
+customElements.define('firebase-register', FirebaseRegister)
 
 export default FirebaseRegister

@@ -1,6 +1,6 @@
-import { page } from '../router/index.js'
+import { page, buildHref } from './router.js'
 
-class NavMain extends HTMLElement {
+class Radio4000NavMain extends HTMLElement {
 	nav = [
 		{
 			title: 'Home',
@@ -26,10 +26,11 @@ class NavMain extends HTMLElement {
 			let $link = document.createElement('a')
 			$link.innerText = navItem.title
 
-			$link.href = navItem.href
+			const href = buildHref(navItem.href)
+			$link.href = href
 			if (typeof page === 'function') {
 				$link.onclick = event => {
-					page(navItem.href)
+					page(href)
 					event.preventDefault()
 				}
 			}
@@ -40,4 +41,6 @@ class NavMain extends HTMLElement {
 	}
 }
 
-export default NavMain
+customElements.define('radio4000-nav-main', Radio4000NavMain)
+
+export default Radio4000NavMain

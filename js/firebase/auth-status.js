@@ -92,4 +92,6 @@ class AuthStatus extends HTMLElement {
 	}
 }
 
+customElements.define('auth-status', AuthStatus)
+
 export default AuthStatus

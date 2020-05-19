@@ -70,7 +70,7 @@ class DeleteUser extends HTMLElement {
 	handleDelete = async () => {
 		console.log('delete')
 		const confirmMessage = 'Do you really want to delete your user account? It will delete all your user data, including all your jobs; no way back!'
-		if (window.confirm(confirmMessage)) { 
+		if (window.confirm(confirmMessage)) {
 			await this.deleteAccount()
 		}
 	}
@@ -100,5 +100,7 @@ class DeleteUser extends HTMLElement {
 		this.$component.appendChild($deleteUser)
 	}
 }
+
+customElements.define('delete-user', DeleteUser)
 
 export default DeleteUser

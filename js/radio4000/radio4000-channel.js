@@ -9,11 +9,13 @@ class Radio4000Channel extends ListModel {
 
 		const $component = this
 		const {
-			title
+			title,
+			slug
 		} = this.model
 
 		let $channelCard = document.createElement('radio4000-channel-card')
 		title && $channelCard.setAttribute('title', title)
+		title && $channelCard.setAttribute('slug', slug)
 
 		$component.append($channelCard)
 	}

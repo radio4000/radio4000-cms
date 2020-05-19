@@ -1,5 +1,6 @@
-import {page} from '../router/index.js'
-import {sitePathname} from './env.js'
+import '../firebase/auth-flow.js'
+
+import {page} from './router.js'
 import './radio4000-channel-router.js'
 import './radio4000-channels.js'
 
@@ -9,16 +10,10 @@ class ApplicationRouter extends HTMLElement {
 	}
 	connectedCallback() {
 		this.defineRoutes()
-		/* transition to current route when loaded */
 		page(window.location.pathname)
 	}
 
 	defineRoutes = () => {
-		/* if we have a router installed, and path-name */
-		if (typeof page === 'function' && sitePathname) {
-			page.base(sitePathname)
-		}
-
 		page('/', () => {
 			this.renderHomePage()
 		})

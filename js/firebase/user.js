@@ -134,4 +134,6 @@ class FirebaseUser extends HTMLElement {
 	}
 }
 
+customElements.define('firebase-user', FirebaseUser)
+
 export default FirebaseUser

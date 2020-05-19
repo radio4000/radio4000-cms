@@ -18,7 +18,6 @@ class Radio4000ChannelCard extends HTMLElement {
 		let $button = document.createElement('button')
 		$button.innerText = 'play'
 		$button.onclick = () => {
-			console.log('clickity', this.channelId)
 			const $r4p = document.querySelector('radio4000-player')
 			$r4p.channelId = this.channelId
 		}
