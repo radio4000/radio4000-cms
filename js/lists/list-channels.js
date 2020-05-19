@@ -1,14 +1,13 @@
 import ListModels from './list-models.js'
 
 class ListChannels extends ListModels {
-
 	constructor() {
 		super()
 		this.setAttribute('model-name', 'channels')
 	}
 
 	render() {
-		const $component = this
+		let $component = this
 
 		if (this.model && this.model.length) {
 			this.model.forEach(item => {
