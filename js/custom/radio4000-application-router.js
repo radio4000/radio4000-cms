@@ -14,7 +14,7 @@ class ApplicationRouter extends HTMLElement {
 	defineRoutes = () => {
 		/* if we have a router installed, and path-name */
 		if (typeof page === 'function' && sitePathname) {
-			page.base(this.sitePathname)
+			page.base(sitePathname)
 		}
 
 		page('/', () => {
