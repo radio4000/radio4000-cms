@@ -23,7 +23,7 @@ class ListChannels extends ListModels {
 				title && $modelItem.setAttribute('slug', slug)
 				id && $modelItem.setAttribute('channel-id', id)
 
-				$component.appendChild($modelItem)
+				$component.append($modelItem)
 			})
 		}
 	}
