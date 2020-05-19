@@ -20,6 +20,8 @@ class Radio4000PlayerContainer extends HTMLElement {
 		const $player = document.createElement('radio4000-player')
 		$player.channelSlug = 'ko002'
 
+		const $buttonGroup = document.createElement('button-group')
+
 		const $buttonDeck = document.createElement('button')
 		$buttonDeck.innerText = 'Deck'
 		$buttonDeck.onclick = this.handleDeck
@@ -28,8 +30,9 @@ class Radio4000PlayerContainer extends HTMLElement {
 		$buttonSmall.innerText = 'Small'
 		$buttonSmall.onclick = this.handleSmall
 
-		this.append($buttonDeck)
-		this.append($buttonSmall)
+		$buttonGroup.append($buttonDeck)
+		$buttonGroup.append($buttonSmall)
+		this.append($buttonGroup)
 		this.append($player)
 	}
 }

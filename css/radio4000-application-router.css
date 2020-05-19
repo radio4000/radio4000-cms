@@ -14,4 +14,13 @@ radio4000-application-router {
 
 	overflow-y: scroll;
 	margin-right: var(--unit-size--tiny);
+
+	scrollbar-width: none;
+  -ms-overflow-style: none;
+
+}
+
+radio4000-application-router::-webkit-scrollbar {
+    height: 0;
+    width: 0;
 }

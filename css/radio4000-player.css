@@ -9,7 +9,7 @@ radio4000-cms radio4000-player {
 }
 
 
-/* container for sizes */
+/* container, for sizes */
 radio4000-player-container[size="deck"] {
 }
 
@@ -17,4 +17,20 @@ radio4000-player-container[size="small"] {
 	position: fixed;
 	bottom: 0;
 	right: var(--unit-size);
+}
+
+radio4000-player-container {
+	position: relative;
+}
+
+radio4000-player-container button-group {
+	position: absolute;
+	top: 0;
+	right: calc(100% + var(--unit-size--small));
+	z-index: 1;
+	flex-direction: column;
+}
+
+radio4000-player-container button + button {
+	margin-top: var(--unit-size--tiny);
 }
