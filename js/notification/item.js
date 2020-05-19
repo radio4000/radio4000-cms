@@ -4,15 +4,15 @@ template.innerHTML = `
 	<style>
 		:host([hidden]) { display: none }
 		:host {
-			--color-notifications-background: lightgray;
 		}
 		:host {
 			display: block;
+			background-color: black;
+			color: white;
 			margin-bottom: 0.2rem;
 		}
 		article {
-			background-color: var(--color-notifications-background);
-			padding: 0.5rem;
+			padding: 1rem;
 			cursor: pointer;
 		}
 	</style>
