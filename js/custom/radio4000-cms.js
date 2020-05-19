@@ -16,7 +16,6 @@ class Radio4000Cms extends HTMLElement {
 		const $applicationRouter = document.createElement('radio4000-application-router')
 
 		const $navMain = document.createElement('nav-main')
-		console.log(siteUrl)
 		$navMain.setAttribute('base-url', siteUrl)
 
 		const $player = document.createElement('radio4000-player')
