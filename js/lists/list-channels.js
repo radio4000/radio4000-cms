@@ -1,10 +1,7 @@
 import ListModels from './list-models.js'
 
 class ListChannels extends ListModels {
-	constructor() {
-		super()
-		this.setAttribute('model-name', 'channels')
-	}
+	'model-name' = 'channels'
 
 	render() {
 		let $component = this
@@ -20,7 +17,7 @@ class ListChannels extends ListModels {
 
 				let $modelItem = document.createElement('list-item-channel')
 				title && $modelItem.setAttribute('title', title)
-				title && $modelItem.setAttribute('slug', slug)
+				slug && $modelItem.setAttribute('slug', slug)
 				id && $modelItem.setAttribute('channel-id', id)
 
 				$component.append($modelItem)
