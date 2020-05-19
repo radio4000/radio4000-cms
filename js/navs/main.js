@@ -56,8 +56,8 @@ class NavMain extends HTMLElement {
 			/* if we have a router installed */
 			if (typeof page === 'function') {
 				$link.onclick = event => {
-					event.preventDefault()
 					page(this.buildPageHref(navItem.href))
+					event.preventDefault()
 				}
 			}
 
