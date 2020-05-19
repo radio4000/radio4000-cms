@@ -1,5 +1,4 @@
 import {page} from '../router/index.js'
-import {siteUrl} from './env.js'
 
 class ApplicationRouter extends HTMLElement {
 	constructor() {
