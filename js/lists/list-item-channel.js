@@ -1,26 +1,4 @@
-const template = document.createElement('template')
-
-template.innerHTML = `
-	<style>
-		:host([hidden]) { display: none }
-		:host {
-			display: flex;
-		}
-		.Component {
-		}
-	</style>
-	<div class="Component"></div>
-`
-
 class ListItemChannel extends HTMLElement {
-	constructor() {
-		super()
-		this.attachShadow({
-			mode: 'open'
-		})
-		this.shadowRoot.appendChild(template.content.cloneNode(true))
-	}
-
 	connectedCallback() {
 		this.channelId = this.getAttribute('channel-id') || ''
 		this.title = this.getAttribute('title') || ''
@@ -29,7 +7,7 @@ class ListItemChannel extends HTMLElement {
 	}
 
 	render() {
-		const $component = this.shadowRoot.querySelector('.Component')
+		const $component = this
 
 		let $modelItem = document.createElement('p')
 		$modelItem.innerText = this.title

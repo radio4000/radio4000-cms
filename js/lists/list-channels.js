@@ -2,33 +2,32 @@ import ListModels from './list-models.js'
 
 class ListChannels extends ListModels {
 
-	/* constructor() {
-		 super()
-		 this.setattribute('model-name', 'channels')
-		 }
+	constructor() {
+		super()
+		this.setAttribute('model-name', 'channels')
+	}
 
-		 render() {
-		 const $component = this.shadowroot.queryselector('.component')
-		 const shadow = this.shadowroot
+	render() {
+		const $component = this
 
-		 if (this.model && this.model.length) {
-		 this.model.foreach(item => {
-		 let joburl
-		 const {
-		 id,
-		 title,
-		 slug
-		 } = item
+		if (this.model && this.model.length) {
+			this.model.forEach(item => {
+				let joburl
+				const {
+					id,
+					title,
+					slug
+				} = item
 
-		 let $modelitem = document.createelement('list-item-channel')
-		 title && $modelitem.setattribute('title', title)
-		 title && $modelitem.setattribute('slug', slug)
-		 id && $modelitem.setattribute('channel-id', id)
+				let $modelItem = document.createElement('list-item-channel')
+				title && $modelItem.setAttribute('title', title)
+				title && $modelItem.setAttribute('slug', slug)
+				id && $modelItem.setAttribute('channel-id', id)
 
-		 $component.appendchild($modelitem)
-		 })
-		 }
-		 } */
+				$component.appendChild($modelItem)
+			})
+		}
+	}
 }
 
 export default ListChannels

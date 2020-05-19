@@ -22,7 +22,7 @@ class ApplicationRouter extends HTMLElement {
 	}
 
 	renderHomePage() {
-		let $latestChannels = document.createElement('list-models')
+		let $latestChannels = document.createElement('list-channels')
 		$latestChannels.setAttribute('model-name', 'channels')
 		$latestChannels.setAttribute('limit', 10)
 		this.innerHTML = ``

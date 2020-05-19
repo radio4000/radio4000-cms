@@ -2,29 +2,7 @@ import {
 	onModels
 } from '../firebase/api/index.js'
 
-const template = document.createElement('template')
-
-template.innerHTML = `
-	<style>
-		:host([hidden]) { display: none }
-		:host {
-			display: flex;
-		}
-		.Component {
-		}
-	</style>
-	<div class="Component"></div>
-`
-
 class ListModels extends HTMLElement {
-	constructor() {
-		super()
-		this.attachShadow({
-			mode: 'open'
-		})
-		this.shadowRoot.appendChild(template.content.cloneNode(true))
-	}
-
 	static get observedAttributes() {
 		return ['model-name']
 	}
@@ -89,7 +67,7 @@ class ListModels extends HTMLElement {
 	}
 
 	render() {
-		const $component = this.shadowRoot.querySelector('.Component')
+		const $component = this
 
 		if (this.model.length) {
 			this.model.forEach(item => {
