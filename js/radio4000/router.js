@@ -12,6 +12,18 @@ const buildHref = (itemHref) => {
 	return href
 }
 
+const buildLink = ({title, href}) => {
+	const linkHref = buildHref(href)
+	let $link = document.createElement('a')
+	$link.innerText = title
+	$link.href = linkHref
+	$link.onclick = event => {
+		page(linkHref)
+		event.preventDefault()
+	}
+	return $link
+}
+
 // https://github.com/visionmedia/page.js/issues/537
 page.configure({window: window})
 
@@ -22,5 +34,6 @@ if (sitePathname) {
 
 export {
 	page,
-	buildHref
+	buildHref,
+	buildLink
 }

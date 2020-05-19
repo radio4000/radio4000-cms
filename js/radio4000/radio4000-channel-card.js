@@ -1,3 +1,5 @@
+import {page, buildLink} from './router.js'
+
 class Radio4000ChannelCard extends HTMLElement {
 	connectedCallback() {
 		this.channelId = this.getAttribute('channel-id') || ''
@@ -11,9 +13,10 @@ class Radio4000ChannelCard extends HTMLElement {
 
 		let $modelItem = document.createElement('p')
 
-		let $link = document.createElement('a')
-		$link.href = `/${this.slug}`
-		$link.innerText = this.title
+		let $link = buildLink({
+			href: `/${this.slug}`,
+			title: this.title
+		})
 
 		let $button = document.createElement('button')
 		$button.innerText = 'play'

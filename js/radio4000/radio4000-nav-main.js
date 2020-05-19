@@ -1,4 +1,4 @@
-import { page, buildHref } from './router.js'
+import { page, buildLink } from './router.js'
 
 class Radio4000NavMain extends HTMLElement {
 	nav = [
@@ -23,17 +23,7 @@ class Radio4000NavMain extends HTMLElement {
 
 		this.nav.forEach(navItem => {
 			let $navItem = document.createElement('nav-item')
-			let $link = document.createElement('a')
-			$link.innerText = navItem.title
-
-			const href = buildHref(navItem.href)
-			$link.href = href
-			if (typeof page === 'function') {
-				$link.onclick = event => {
-					page(href)
-					event.preventDefault()
-				}
-			}
+			let $link = buildLink(navItem)
 
 			$navItem.append($link)
 			$component.append($navItem)
