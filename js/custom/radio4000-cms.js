@@ -1,4 +1,4 @@
-import {siteUrl, sitePathname, firebaseConfig} from './env.js'
+import {sitePathname, firebaseConfig} from './env.js'
 import './radio4000-application-router.js'
 import './radio4000-player-container.js'
 
@@ -27,7 +27,6 @@ class Radio4000Cms extends HTMLElement {
 		const $applicationRouter = document.createElement('radio4000-application-router')
 
 		const $navMain = document.createElement('nav-main')
-		$navMain.setAttribute('site-url', siteUrl)
 		$navMain.setAttribute('site-pathname', sitePathname)
 
 		const $player = document.createElement('radio4000-player-container')

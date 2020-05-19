@@ -55,7 +55,6 @@ if (isDevelopment()) {
 export {
 	isDevelopment,
 	isProduction,
-	siteUrl,
 	sitePathname,
 	firebaseConfig
 }

@@ -14,7 +14,7 @@ class NavMain extends HTMLElement {
 	]
 
 	static get observedAttributes() {
-		return ['site-url', 'site-pathname']
+		return ['site-pathname']
 	}
 
 	attributeChangedCallback(name, oldValue, newValue) {
@@ -22,24 +22,13 @@ class NavMain extends HTMLElement {
 	}
 
 	connectedCallback() {
-		this.siteUrl = this.getAttribute('site-url')
 		this.sitePathname = this.getAttribute('site-pathname')
+
+		/* if we have a router installed, and path-name */
+		if (typeof page === 'function' && this.sitePathname) {
+			page.base(this.sitePathname)
+		}
 		this.render()
-	}
-
-	buildHref = (itemHref) => {
-		return [
-			this.siteUrl,
-			this.sitePathname,
-			itemHref
-		].filter(item => item).join('')
-	}
-
-	buildPageHref = (itemHref) => {
-		return [
-			this.sitePathname,
-			itemHref
-		].filter(item => item).join('')
 	}
 
 	render() {
@@ -51,13 +40,10 @@ class NavMain extends HTMLElement {
 			let $link = document.createElement('a')
 			$link.innerText = navItem.title
 
-			$link.href = this.buildHref(navItem.href)
-
-			/* if we have a router installed */
+			$link.href = navItem.href
 			if (typeof page === 'function') {
 				$link.onclick = event => {
-					/* page needs the exact url as defined for our routes */
-					page(this.buildPageHref(navItem.href))
+					page(navItem.href)
 					event.preventDefault()
 				}
 			}
