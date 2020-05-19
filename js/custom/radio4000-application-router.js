@@ -35,4 +35,6 @@ class ApplicationRouter extends HTMLElement {
 	}
 }
 
+customElements.define('radio4000-application-router', ApplicationRouter)
+
 export default ApplicationRouter

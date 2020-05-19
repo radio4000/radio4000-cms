@@ -7,3 +7,14 @@ radio4000-cms radio4000-player {
 		height: 100%;
 		flex-grow: 1;
 }
+
+
+/* container for sizes */
+radio4000-player-container[size="deck"] {
+}
+
+radio4000-player-container[size="small"] {
+	position: fixed;
+	bottom: 0;
+	right: var(--unit-size);
+}
