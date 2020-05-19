@@ -51,13 +51,13 @@ class NavMain extends HTMLElement {
 			let $link = document.createElement('a')
 			$link.innerText = navItem.title
 
-			$link.href = this.buildPageHref(navItem.href)
+			$link.href = this.buildHref(navItem.href)
 
 			/* if we have a router installed */
 			if (typeof page === 'function') {
 				$link.onclick = event => {
 					/* page needs the exact url as defined for our routes */
-					page(navItem.href)
+					page(this.buildPageHref(navItem.href))
 					event.preventDefault()
 				}
 			}
