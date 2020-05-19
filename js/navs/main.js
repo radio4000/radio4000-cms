@@ -51,7 +51,7 @@ class NavMain extends HTMLElement {
 			let $link = document.createElement('a')
 			$link.innerText = navItem.title
 
-			$link.href = this.buildHref(navItem.href)
+			$link.href = this.buildPageHref(navItem.href)
 
 			/* if we have a router installed */
 			if (typeof page === 'function') {
