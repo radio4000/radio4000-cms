@@ -2,9 +2,11 @@ import {
 	loginUser
 } from './api/index.js'
 
-import Login from './login.js'
-import Register from './register.js'
-import Logout from './logout.js'
+import './login.js'
+import './register.js'
+import './logout.js'
+import './user.js'
+import './reset-password.js'
 
 const template = document.createElement('template')
 
