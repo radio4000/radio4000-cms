@@ -1,4 +1,5 @@
 import { page, buildLink } from './router.js'
+import '../firebase/auth-status.js'
 
 class Radio4000NavMain extends HTMLElement {
 	nav = [
@@ -8,7 +9,8 @@ class Radio4000NavMain extends HTMLElement {
 		},
 		{
 			title: 'Account',
-			href: '/account'
+			href: '/account',
+			showAuth: true
 		}
 	]
 
@@ -24,6 +26,13 @@ class Radio4000NavMain extends HTMLElement {
 		this.nav.forEach(navItem => {
 			let $navItem = document.createElement('nav-item')
 			let $link = buildLink(navItem)
+
+			if (navItem.showAuth) {
+				let $authStatus = document.createElement('auth-status')
+				$authStatus.setAttribute('quiet', true)
+				$authStatus.setAttribute('visual', true)
+				$link.append($authStatus)
+			}
 
 			$navItem.append($link)
 			$component.append($navItem)
