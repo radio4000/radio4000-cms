@@ -30,7 +30,7 @@ template.innerHTML = `
 	<div class="Component"></div>
 `
 
-class ResetPassord extends HTMLElement {
+export default class ResetPassword extends HTMLElement {
 	constructor() {
 		super()
 		this.attachShadow({mode: 'open'})
@@ -125,6 +125,4 @@ class ResetPassord extends HTMLElement {
 }
 
 /* here as example; how to define a custom-element web component */
-customElements.define('reset-password', ResetPassord)
-
-export default ResetPassord
+customElements.define('reset-password', ResetPassword)
