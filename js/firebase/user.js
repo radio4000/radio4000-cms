@@ -34,6 +34,7 @@ template.innerHTML = `
 			width: 100%;
 			display: flex;
 			flex-wrap: wrap;
+			align-items: center;
 		}
 		list-buttons verify-email,
 		list-buttons reset-password {
