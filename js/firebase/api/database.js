@@ -5,6 +5,7 @@ import {
 
 /* firebase auth, user things */
 const onModels = (firebaseInstance, modelType = '' ) => {
+	console.log('firebaseInstance, modelType', firebaseInstance, modelType)
 	if (!firebaseInstance || !modelType) return
 
 	return new Promise((resolve, reject) => {

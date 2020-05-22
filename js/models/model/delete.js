@@ -5,12 +5,18 @@ import {
 } from '../../firebase/api/index.js'
 
 class ModelDelete extends HTMLElement {
+	beforeConnectedCallback = () => {}
 	connectedCallback() {
+		this.beforeConnectedCallback()
 		this.modelId = this.getAttribute('model-id')
+		this.modelType = this.getAttribute('model-type')
 
 		if (window.firebase) {
 			this.handleDatabaseReady({
 				detail: window.firebase
+			})
+			this.handleUserLoggedIn({
+				detail: window.firebase.auth().currentUser
 			})
 		}
 
@@ -38,14 +44,14 @@ class ModelDelete extends HTMLElement {
 	}
 	handleDatabaseReady = async ({detail}) => {
 		this.firebase = detail
+
+		let model
 		try {
-			await onModel(this.firebase, this.modelType, this.modelId, this.handleModel)
+			model = await onModel(this.firebase, this.modelType, this.modelId)
 		} catch (error) {
-			console.log('Error deleting model', error)
+			console.log('Error getting model to delete', error)
 		}
-		this.render()
-	}
-	handleModel = (model) => {
+
 		this.model = model
 		this.render()
 	}
@@ -55,7 +61,7 @@ class ModelDelete extends HTMLElement {
 		try {
 			deleted = await deleteModel(this.firebase, this.modelType, this.modelId)
 		} catch (error) {
-			console.log('error deleting model', this.modelType, this.modelId, error)
+			console.log('Error deleting model', this.modelType, this.modelId, error)
 		}
 		return deleted
 	}
@@ -64,13 +70,13 @@ class ModelDelete extends HTMLElement {
 		let $component = this
 		$component.innerHTML = ''
 
+
 		if (
 			this.model
-			&& this.model.isOwner
 			&& Object.keys(this.model).length
 		) {
 			let $deleteButton = document.createElement('button')
-			$deleteButton.innerText = 'Delete job'
+			$deleteButton.innerText = 'Delete model'
 			$deleteButton.onclick = this.handleClick
 			$component.appendChild($deleteButton)
 		}

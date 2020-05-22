@@ -6,15 +6,18 @@ import {
 
 class ListModels extends HTMLElement {
 	static get observedAttributes() {
-		return ['model-name']
+		return ['model-type']
 	}
 
 	attributeChangedCallback(name, oldValue, newValue) {
 		this[camelCase(name)] = newValue
 	}
 
+	beforeConnectedCallback = () => {}
 	connectedCallback() {
-		this.modelName = this.getAttribute('model-name') || ''
+		this.beforeConnectedCallback()
+		this.modelType = this.getAttribute('model-type') || ''
+
 		let limit = this.getAttribute('limit')
 		let limitNumber
 		try {
@@ -48,17 +51,17 @@ class ListModels extends HTMLElement {
 
 	handleDatabaseReady = async ({detail}) => {
 		this.firebase = detail
-		let latestModels
+		let model
 		try {
-			latestModels = await onModels(this.firebase, this.modelName)
+			model = await onModels(this.firebase, this.modelType)
 		} catch (error) {
 			console.log('Error getting model', error)
 		}
 
 		if (this.limit && typeof this.limit === 'number') {
-			this.model = latestModels.slice(0, this.limit)
+			this.model = model && model.slice(0, this.limit)
 		} else {
-			this.model = latestModels
+			this.model = model
 		}
 
 		this.render()

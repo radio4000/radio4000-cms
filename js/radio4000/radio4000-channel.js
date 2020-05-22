@@ -1,6 +1,7 @@
 import ListModel from '../lists/list-model.js'
 import './radio4000-channel-card.js'
 import '../models/channel/edit.js'
+import '../models/channel/delete.js'
 
 class Radio4000Channel extends ListModel {
 	beforeConnectedCallback = () => {
@@ -23,8 +24,12 @@ class Radio4000Channel extends ListModel {
 		let $channelEdit = document.createElement('channel-edit')
 		id && $channelEdit.setAttribute('model-id', id)
 
+		let $channelDelete = document.createElement('channel-delete')
+		id && $channelDelete.setAttribute('model-id', id)
+
 		$component.append($channelCard)
 		$component.append($channelEdit)
+		$component.append($channelDelete)
 	}
 }
 
