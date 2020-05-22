@@ -1,14 +1,19 @@
+import '../firebase/with-auth.js'
+import '../firebase/with-database.js'
+
 class Radio4000PageHome extends HTMLElement {
 	constructor() {
 		super()
 	}
 	connectedCallback() {
-		/* this.render() */
+		this.render()
 	}
 
 	render() {
-		let $channel = document.createElement('channel-create')
-		this.append($channel)
+		let $withDatabase = document.createElement('with-database')
+		let $withAuth = document.createElement('with-auth')
+		this.append($withDatabase)
+		this.append($withAuth)
 	}
 }
 
