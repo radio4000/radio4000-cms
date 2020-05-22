@@ -5,16 +5,31 @@ import {
 import './form.js'
 
 class ModelEdit extends HTMLElement {
+	beforeConnectedCallback = () => {}
 	connectedCallback() {
+		this.beforeConnectedCallback()
+
 		this.submitText = this.getAttribute('submit-text') || 'Edit'
+		this.modelType = this.getAttribute('model-type') || ''
 		this.modelId = this.getAttribute('model-id') || ''
+
 		this.quiet = this.getAttribute('quiet') || false
 
 		const $firebaseApp = document.querySelector('firebase-app')
+
+		if (window.firebase) {
+			this.handleDatabaseReady({
+				detail: window.firebase
+			})
+			this.handleUserLoggedIn({
+				detail: window.firebase.auth().currentUser
+			})
+		}
+
 		if ($firebaseApp) {
 			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
 			$firebaseApp.addEventListener('userLoggedIn', this.handleUserLoggedIn, false)
-			this.shadowRoot.addEventListener('jobChanged', this.handleModelChanged, false)
+			this.addEventListener('modelChanged', this.handleModelChanged, false)
 		}
 	}
 
@@ -23,21 +38,19 @@ class ModelEdit extends HTMLElement {
 		if ($firebaseApp) {
 			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
 			$firebaseApp.removeEventListener('userLoggedIn', this.handleUserLoggedIn)
-			this.shadowRoot.removeEventListener('jobChanged', this.handleModelChanged)
+			this.removeEventListener('modelChanged', this.handleModelChanged)
 		}
 	}
 
 	handleDatabaseReady = async ({detail}) => {
 		this.firebase = detail
+
+		let model
 		try {
-			await onModel(this.firebase, this.modelType, this.modelId, this.handleModel)
+			model = await onModel(this.firebase, this.modelType, this.modelId)
 		} catch (error) {
 			console.log('Error getting model', error)
 		}
-		this.render()
-	}
-
-	handleModel = (model) => {
 		this.model = model
 		this.render()
 	}
@@ -57,7 +70,7 @@ class ModelEdit extends HTMLElement {
 	}
 
 	render() {
-		$component = this
+		let $component = this
 		$component.innerHTML = ''
 
 		if (!this.user) {
@@ -99,6 +112,6 @@ class ModelEdit extends HTMLElement {
 }
 
 /* here as example; how to define a custom-element web component */
-customElements.define('channel-edit', ModelEdit)
+customElements.define('model-edit', ModelEdit)
 
 export default ModelEdit

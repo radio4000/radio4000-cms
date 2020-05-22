@@ -28,13 +28,13 @@ if (isDevelopment()) {
 let firebaseConfig
 if (isDevelopment()) {
 	firebaseConfig = {
-		'api-key': 'AIzaSyBwygjwKXbSHscVhdKuJpgBdd1C2g8aK4g',
-		'auth-domain': 'radio4000-staging.firebaseapp.com',
-		'database-url': 'https://radio4000-staging.firebaseio.com',
-		'project-id': 'radio4000-staging',
-		'storage-bucket': 'radio4000-staging.appspot.com',
-		'messaging-sender-id': '1033288568489',
-		'app-id': '1:1033288568489:web:1ca81b0e79dc4f4cbbe3b8',
+		'api-key': 'AIzaSyA9B2FveOSmrW3Pf8ASPRLdSTd9X2Osz2Y',
+		'auth-domain': 'radio4000-hugurp.firebaseapp.com',
+		'database-url': 'https://radio4000-hugurp.firebaseio.com',
+		'project-id': 'radio4000-hugurp',
+		'storage-bucket': 'radio4000-hugurp.appspot.com',
+		'messaging-sender-id': '999501188522',
+		'app-id': '1:999501188522:web:bd2371419386e6590defd3',
 		'firebase-auth': true,
 		'firebase-realtime': true
 	}

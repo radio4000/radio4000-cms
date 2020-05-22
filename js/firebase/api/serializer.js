@@ -9,7 +9,10 @@ const serializeList = (dataSnapshot) => {
 }
 
 const serializeItem = (dataSnapshot) => {
-	return dataSnapshot
+	return {
+		id: dataSnapshot.key,
+		...dataSnapshot.val()
+	}
 }
 
 export {
