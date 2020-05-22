@@ -38,14 +38,14 @@ class ListModels extends HTMLElement {
 
 		const $firebaseApp = document.querySelector('firebase-app')
 		if ($firebaseApp) {
-			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady)
+			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
 		}
 	}
 
-	disconnectedCallback = () => {
+	disconnectedCallback() {
 		const $firebaseApp = document.querySelector('firebase-app')
 		if ($firebaseApp) {
-			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
+			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady, false)
 		}
 	}
 
