@@ -12,5 +12,8 @@ export {
 export {
   onModels,
 	onModel,
-	onModelQuery
+	onModelQuery,
+	createModel,
+	deleteModel,
+	editModel
 } from './database.js'

@@ -42,8 +42,24 @@ const onModelQuery = (firebaseInstance, modelType = '', modelSlug = '') => {
 	})
 }
 
+const createModel = (firebaseInstance, modelType = '', modelData) => {
+	console.log(firebaseInstance, modelType, modelData)
+	const newModelRef = firebaseInstance.database().ref(`/${modelType}`)
+	console.log('newModelRef', newModelRef)
+	return newModelRef.push(modelData)
+}
+const deleteModel = (firebaseInstance, modelType = '', modelId)  => {
+
+}
+const editModel = (firebaseInstance, modelType = '', modelId, modelData) => {
+
+}
+
 export {
   onModels,
 	onModel,
-	onModelQuery
+	onModelQuery,
+	createModel,
+	deleteModel,
+	editModel
 }

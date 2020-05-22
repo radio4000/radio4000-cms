@@ -1,3 +1,4 @@
+import notify from '../notification/index.js'
 import {
 	deleteUser
 } from './api/index.js'
@@ -69,7 +70,7 @@ class DeleteUser extends HTMLElement {
 
 	handleDelete = async () => {
 		console.log('delete')
-		const confirmMessage = 'Do you really want to delete your user account? It will delete all your user data, including all your jobs; no way back!'
+		const confirmMessage = 'Do you really want to delete your user account? It will delete all data you created, no way back!'
 		if (window.confirm(confirmMessage)) {
 			await this.deleteAccount()
 		}
@@ -80,7 +81,7 @@ class DeleteUser extends HTMLElement {
 		try {
 			res = await deleteUser(this.firebase)
 		} catch (error) {
-			console.log('Error deleting user', error)
+			notify(error)
 		}
 	}
 
