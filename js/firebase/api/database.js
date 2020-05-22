@@ -52,7 +52,7 @@ const deleteModel = (firebaseInstance, modelType = '', modelId)  => {
 }
 const editModel = (firebaseInstance, modelType = '', modelId, modelData) => {
 	const modelRef = firebaseInstance.database().ref(`/${modelType}/${modelId}`)
-	return modelRef.set(modelData)
+	return modelRef.update(modelData)
 }
 
 export {
