@@ -3,33 +3,31 @@ import WithDatabase from './with-database.js'
 class WithAuth extends WithDatabase {
   connectedCallback() {
 		super.connectedCallback()
-		const $firebaseApp = document.querySelector(this.databaseSelector)
+		const $databaseComponent = document.querySelector(this.databaseDomSelector)
 
-		if (window.firebase) {
-			this.handleUserLoggedIn({
+		if (this.databaseWindowSelector && window[this.databaseWindowSelector]) {
+			this.userCallback({
 				detail: window.firebase.auth().currentUser
 			})
 		}
 
-		if ($firebaseApp) {
-			$firebaseApp.addEventListener('userLoggedIn', this.handleUserLoggedIn, false)
+		if ($databaseComponent) {
+			$databaseComponent.addEventListener('userLoggedIn', this.userCallback, false)
 		}
 	}
 
 	disconnectedCallback() {
 		super.disconnectedCallback()
-		const $firebaseApp = document.querySelector(this.databaseSelector)
-		if ($firebaseApp) {
-			$firebaseApp.removeEventListener('userLoggedIn', this.handleUserLoggedIn, false)
+		const $databaseComponent = document.querySelector(this.databaseDomSelector)
+		if ($databaseComponent) {
+			$databaseComponent.removeEventListener('userLoggedIn', this.userCallback, false)
 		}
 	}
 
-	handleUserLoggedIn = (event) => {
-		this.user = event.detail
-		this.handleConnected()
-	}
-	handleConnected = () => {
-
+	userCallback(event) {
+		if (event && event.detail) {
+			this.user = event.detail
+		}
 	}
 }
 

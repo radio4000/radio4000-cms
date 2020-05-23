@@ -1,32 +1,34 @@
 class WithDatabase extends HTMLElement {
-	databaseSelector = 'firebase-app'
+	databaseDomSelector = 'firebase-app'
+	databaseWindowSelector = 'firebase'
 
   connectedCallback() {
-		const $firebaseApp = document.querySelector(this.databaseSelector)
-		if (window.firebase) {
-			this.handleDatabaseReady({
-				detail: window.firebase
+		const $databaseComponent = document.querySelector(this.databaseDomSelector)
+		const databaseInstance = window[this.databaseWindowSelector]
+
+		if (this.databaseWindowSelector && databaseInstance) {
+			this.databaseCallback({
+				detail: databaseInstance
 			})
 		}
 
-		if ($firebaseApp) {
-			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
+		if ($databaseComponent) {
+			$databaseComponent.addEventListener('firebaseReady', this.databaseCallback, false)
 		}
 	}
 
 	disconnectedCallback() {
-		const $firebaseApp = document.querySelector(this.databaseSelector)
-		if ($firebaseApp) {
-			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady, false)
+		const $databaseComponent = document.querySelector(this.databaseDomSelector)
+		if ($databaseComponent) {
+			$databaseComponent.removeEventListener('firebaseReady', this.databaseCallback, false)
 		}
 	}
 
-	handleDatabaseReady = ({detail}) => {
-		this.firebase = detail
-		this.handleConnected()
+	databaseCallback = ({detail}) => {
+		if (event && event.detail) {
+			this.firebase = detail
+		}
 	}
-
-	handleConnected = () => {}
 }
 
 customElements.define('with-database', WithDatabase)
