@@ -2,8 +2,9 @@ import ListModels from '../lists/list-models.js'
 import './radio4000-channel-card.js'
 
 class Radio4000Channels extends ListModels {
-	beforeConnectedCallback = () => {
-		this.setAttribute('model-type', 'channels')
+	constructor() {
+		super()
+		this.modelType = 'channels'
 	}
 
 	render() {

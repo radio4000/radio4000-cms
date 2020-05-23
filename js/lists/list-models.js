@@ -4,7 +4,9 @@ import {
 	onModels
 } from '../firebase/api/index.js'
 
-class ListModels extends HTMLElement {
+import WithDatabase from '../firebase/with-database.js'
+
+class ListModels extends WithDatabase {
 	static get observedAttributes() {
 		return ['model-type']
 	}
@@ -13,10 +15,8 @@ class ListModels extends HTMLElement {
 		this[camelCase(name)] = newValue
 	}
 
-	beforeConnectedCallback = () => {}
-	connectedCallback() {
-		this.beforeConnectedCallback()
-		this.modelType = this.getAttribute('model-type') || ''
+	connectedCallback(event) {
+		this.modelType = this.modelType || this.getAttribute('model-type') || ''
 
 		let limit = this.getAttribute('limit')
 		let limitNumber
@@ -30,27 +30,12 @@ class ListModels extends HTMLElement {
 			this.limit = limitNumber
 		}
 
-		if (window.firebase) {
-			this.handleDatabaseReady({
-				detail: window.firebase
-			})
-		}
-
-		const $firebaseApp = document.querySelector('firebase-app')
-		if ($firebaseApp) {
-			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
-		}
+		super.connectedCallback(event)
 	}
 
-	disconnectedCallback() {
-		const $firebaseApp = document.querySelector('firebase-app')
-		if ($firebaseApp) {
-			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady, false)
-		}
-	}
+	databaseCallback = async (event) => {
+		super.databaseCallback(event)
 
-	handleDatabaseReady = async ({detail}) => {
-		this.firebase = detail
 		let model
 		try {
 			model = await onModels(this.firebase, this.modelType)

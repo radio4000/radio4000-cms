@@ -1,7 +1,7 @@
 import WithAuth from './with-auth.js'
 
 class WithAuthDatabase extends WithAuth {
-	userCallback(event) {
+	userCallback = (event) => {
 		super.userCallback()
 		if (event && event.detail) {
 			this.user = event.detail

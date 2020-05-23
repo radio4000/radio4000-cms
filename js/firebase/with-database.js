@@ -24,9 +24,9 @@ class WithDatabase extends HTMLElement {
 		}
 	}
 
-	databaseCallback = ({detail}) => {
+	databaseCallback(event) {
 		if (event && event.detail) {
-			this.firebase = detail
+			this.firebase = event.detail
 		}
 	}
 }
