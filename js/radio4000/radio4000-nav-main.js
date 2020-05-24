@@ -11,6 +11,14 @@ class Radio4000NavMain extends HTMLElement {
 			title: 'Account',
 			href: '/account',
 			showAuth: true
+		},
+		{
+			title: 'Channels',
+			href: '/channels'
+		},
+		{
+			title: 'New channel',
+			href: '/new'
 		}
 	]
 

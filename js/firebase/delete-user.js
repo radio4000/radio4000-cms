@@ -67,7 +67,8 @@ class DeleteUser extends HTMLElement {
 	}
 
 	handleDelete = async () => {
-		const confirmMessage = 'Do you really want to delete your user account? It will delete all your user data, including your radio. No way back!'
+		console.log('delete')
+		const confirmMessage = 'Do you really want to delete your user account? It will delete all data you created, no way back!'
 		if (window.confirm(confirmMessage)) {
 			await this.deleteAccount()
 		}
@@ -79,7 +80,6 @@ class DeleteUser extends HTMLElement {
 			res = await deleteUser(this.firebase)
 			notify('Ciao!')
 		} catch (error) {
-			console.log('Error deleting user', error)
 			notify(error)
 		}
 	}

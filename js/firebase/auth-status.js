@@ -2,6 +2,7 @@ import {
 	loginUser
 } from './api/index.js'
 
+import WithAuth from './with-auth.js'
 import Login from './login.js'
 import Register from './register.js'
 import Logout from './logout.js'
@@ -39,8 +40,7 @@ template.innerHTML = `
 	<div class="Component"></div>
 `
 
-class AuthStatus extends HTMLElement {
-	/* default web component methods */
+class AuthStatus extends WithAuth {
 	constructor() {
 		super()
 		this.attachShadow({mode: 'open'})
@@ -49,22 +49,12 @@ class AuthStatus extends HTMLElement {
   }
 
   connectedCallback() {
+		super.connectedCallback()
 		this.quiet = this.getAttribute('quiet')
-		const $firebaseApp = document.querySelector('firebase-app')
-		if ($firebaseApp) {
-			$firebaseApp.addEventListener('userLoggedIn', this.handleUserLoggedIn, false)
-		}
 	}
 
-	disconnectedCallback() {
-		const $firebaseApp = document.querySelector('firebase-app')
-		if ($firebaseApp) {
-			$firebaseApp.removeEventListener('userLoggedIn', this.handleUserLoggedIn)
-		}
-	}
-
-	handleUserLoggedIn = (event) => {
-		this.user = event.detail
+	userCallback = (event) => {
+		super.userCallback(event)
 		if (this.user) {
 			this.setAttribute('auth', true)
 		} else {

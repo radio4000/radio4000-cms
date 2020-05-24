@@ -4,17 +4,20 @@ import {
 	onModels
 } from '../firebase/api/index.js'
 
-class ListModels extends HTMLElement {
+import WithDatabase from '../firebase/with-database.js'
+
+class ListModels extends WithDatabase {
 	static get observedAttributes() {
-		return ['model-name']
+		return ['model-type']
 	}
 
 	attributeChangedCallback(name, oldValue, newValue) {
 		this[camelCase(name)] = newValue
 	}
 
-	connectedCallback() {
-		this.modelName = this.getAttribute('model-name') || ''
+	connectedCallback(event) {
+		this.modelType = this.modelType || this.getAttribute('model-type') || ''
+
 		let limit = this.getAttribute('limit')
 		let limitNumber
 		try {
@@ -27,38 +30,23 @@ class ListModels extends HTMLElement {
 			this.limit = limitNumber
 		}
 
-		if (window.firebase) {
-			this.handleDatabaseReady({
-				detail: window.firebase
-			})
-		}
-
-		const $firebaseApp = document.querySelector('firebase-app')
-		if ($firebaseApp) {
-			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady)
-		}
+		super.connectedCallback(event)
 	}
 
-	disconnectedCallback = () => {
-		const $firebaseApp = document.querySelector('firebase-app')
-		if ($firebaseApp) {
-			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
-		}
-	}
+	databaseCallback = async (event) => {
+		super.databaseCallback(event)
 
-	handleDatabaseReady = async ({detail}) => {
-		this.firebase = detail
-		let latestModels
+		let model
 		try {
-			latestModels = await onModels(this.firebase, this.modelName)
+			model = await onModels(this.firebase, this.modelType)
 		} catch (error) {
 			console.log('Error getting model', error)
 		}
 
 		if (this.limit && typeof this.limit === 'number') {
-			this.model = latestModels.slice(0, this.limit)
+			this.model = model && model.slice(0, this.limit)
 		} else {
-			this.model = latestModels
+			this.model = model
 		}
 
 		this.render()
