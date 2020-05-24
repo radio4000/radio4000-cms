@@ -1,8 +1,9 @@
-import '../firebase/auth-flow.js'
-
 import {page} from './router.js'
-import './radio4000-channel-router.js'
+import '../firebase/auth-flow.js'
+import './radio4000-page-home.js'
+import './radio4000-page-new.js'
 import './radio4000-channels.js'
+import './radio4000-channel-router.js'
 
 class ApplicationRouter extends HTMLElement {
 	constructor() {
@@ -22,6 +23,14 @@ class ApplicationRouter extends HTMLElement {
 			this.renderAccountPage()
 		})
 
+		page('/new', () => {
+			this.renderNewChannelPage()
+		})
+
+		page('/channels', () => {
+			this.renderChannelsPage()
+		})
+
 		page('/:channel', (context) => {
 			const {channel} = context.params
 			if (channel) {
@@ -31,6 +40,18 @@ class ApplicationRouter extends HTMLElement {
 	}
 
 	renderHomePage() {
+		this.innerHTML = ``
+		let $pageHome = document.createElement('radio4000-page-home')
+		this.append($pageHome)
+	}
+
+	renderNewChannelPage () {
+		this.innerHTML = ``
+		let $pageNewChannel = document.createElement('radio4000-page-new')
+		this.append($pageNewChannel)
+	}
+
+	renderChannelsPage() {
 		this.innerHTML = ``
 		let $latestChannels = document.createElement('radio4000-channels')
 		$latestChannels.setAttribute('model-name', 'channels')

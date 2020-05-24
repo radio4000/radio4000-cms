@@ -2,7 +2,10 @@ import ListModels from '../lists/list-models.js'
 import './radio4000-channel-card.js'
 
 class Radio4000Channels extends ListModels {
-	'model-name' = 'channels'
+	constructor() {
+		super()
+		this.modelType = 'channels'
+	}
 
 	render() {
 		let $component = this
