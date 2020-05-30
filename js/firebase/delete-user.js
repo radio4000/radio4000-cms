@@ -1,7 +1,5 @@
+import {deleteUser} from './api/index.js'
 import notify from '../notification/index.js'
-import {
-	deleteUser
-} from './api/index.js'
 
 const template = document.createElement('template')
 template.innerHTML = `
@@ -80,6 +78,7 @@ class DeleteUser extends HTMLElement {
 		let res = null
 		try {
 			res = await deleteUser(this.firebase)
+			notify('Ciao!')
 		} catch (error) {
 			notify(error)
 		}
