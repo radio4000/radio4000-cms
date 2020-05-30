@@ -1,3 +1,5 @@
+import {logoutUser} from './api/auth.js'
+
 const template = document.createElement('template')
 
 template.innerHTML = `
@@ -63,8 +65,8 @@ class FirebaseLogout extends HTMLElement {
 		this.render()
 	}
 
-	handleLogout = async () => {
-		return await this.firebase.auth().signOut()
+	handleLogout = () => {
+		return logoutUser(this.firebase)
 	}
 
 	render() {
