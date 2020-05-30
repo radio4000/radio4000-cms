@@ -1,32 +1,8 @@
-/* urls for the app */
-const devServerUrl = 'http://localhost:5000'
-const prodServerUrl = 'https://internet4000.gitlab.io'
+const isDevelopment = window.location.origin.includes('localhost')
+const sitePathname =  isDevelopment ? '' : '/radio4000-cms'
 
-const isDevelopment = () => {
-	return window.location.origin.startsWith(devServerUrl)
-}
-
-const isProduction = () => {
-	return !isDevelopment()
-}
-
-let siteUrl
-if (isDevelopment()) {
-	siteUrl = devServerUrl
-} else {
-	siteUrl = prodServerUrl
-}
-
-let sitePathname
-if (isDevelopment()) {
-	sitePathname = ''
-} else {
-	sitePathname = '/radio4000-cms'
-}
-
-/* firebase config */
 let firebaseConfig
-if (isDevelopment()) {
+if (isDevelopment) {
 	firebaseConfig = {
 		'api-key': 'AIzaSyA9B2FveOSmrW3Pf8ASPRLdSTd9X2Osz2Y',
 		'auth-domain': 'radio4000-hugurp.firebaseapp.com',
@@ -54,7 +30,6 @@ if (isDevelopment()) {
 
 export {
 	isDevelopment,
-	isProduction,
 	sitePathname,
 	firebaseConfig
 }
