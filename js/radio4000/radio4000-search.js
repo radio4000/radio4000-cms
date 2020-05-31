@@ -1,5 +1,8 @@
 export default class Radio4000Search extends HTMLElement {
 	connectedCallback() {
+		this.applicationId = this.getAttribute('application-id')
+		this.apiKey = this.getAttribute('api-key')
+
 		this.randomId = 'cake' + Math.random().toString(36).substring(2, 15)
 		this.loadAlgolia()
 		this.render()
@@ -25,7 +28,7 @@ export default class Radio4000Search extends HTMLElement {
 	}
 	enableAlgolia() {
 		var self = this
-		var client = algoliasearch('7FFSURJR0X', 'dba2e03ef95f278d5fbe76d4cd80b6bf')
+		var client = algoliasearch(this.applicationId, this.apiKey)
 		var index = client.initIndex('radio4000_channels')
 
 		autocomplete(`#${this.randomId}`, {autoselect: true, hint: true}, [{
@@ -46,7 +49,7 @@ export default class Radio4000Search extends HTMLElement {
 			self.dispatchEvent(evt)
 		})
 	}
-	
+
 	render() {
 		this.innerHTML = `
 				<input

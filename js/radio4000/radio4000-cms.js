@@ -1,4 +1,4 @@
-import {firebaseConfig} from './env.js'
+import {firebaseConfig, componentFromConfig} from './env.js'
 import './radio4000-application-router.js'
 import './radio4000-nav-main.js'
 import './radio4000-player-container.js'
@@ -12,18 +12,8 @@ class Radio4000Cms extends HTMLElement {
 		this.render()
 	}
 
-	buildFirebaseDatabase = (config) => {
-		let $firebaseApp = document.createElement('firebase-app')
-		if ($firebaseApp) {
-			Object.keys(firebaseConfig).forEach(key => {
-				$firebaseApp.setAttribute(key, firebaseConfig[key])
-			})
-		}
-		return $firebaseApp
-	}
-
 	render() {
-		const $firebaseDatabase = this.buildFirebaseDatabase()
+		const $firebaseDatabase = componentFromConfig('firebase-database', firebaseConfig)
 		$firebaseDatabase.hidden = true
 
 		const $notificationSystem = document.createElement('notification-system')
