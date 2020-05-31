@@ -5,6 +5,8 @@ const loginUser = (firebaseInstance, email, password) => {
 	.signInWithEmailAndPassword(email, password)
 }
 
+const logoutUser = (firebaseInstance) => firebaseInstance.auth().signOut()
+
 const registerUser = (firebaseInstance, email, password) => {
     return firebaseInstance
 	.auth()
@@ -28,6 +30,7 @@ function sendPasswordResetEmail(firebaseInstance, email) {
 	.auth()
 	.sendPasswordResetEmail(email);
 }
+
 function sendVerificationEmail(firebaseInstance) {
     const user = firebaseInstance.auth().currentUser
     return user.sendEmailVerification()
@@ -38,6 +41,7 @@ export {
     deleteUser,
     registerUser,
     loginUser,
+    logoutUser,
     sendPasswordResetEmail,
     sendVerificationEmail
 }
