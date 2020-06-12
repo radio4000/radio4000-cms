@@ -12,7 +12,6 @@ class Radio4000Channels extends ListModels {
 
 		if (this.model && this.model.length) {
 			this.model.forEach(item => {
-				let joburl
 				const {
 					id,
 					title,
