@@ -73,11 +73,18 @@ class FormModel extends HTMLElement {
 		this.render()
 	}
 
+	get formAttributes() {
+		return []
+	}
+
 	handleSubmit = async () => {
-		let data  = {
-			title: this.title
-		}
-		const event = new CustomEvent('modelChanged', {
+		const formAttributes = this.formAttributes
+		let data = {}
+		formAttributes.forEach(formAttribute => {
+			data[formAttribute] = this[formAttribute]
+		})
+
+		const event = new CustomEvent('modelSubmitted', {
 			bubbles: true,
 			detail: data
 		})

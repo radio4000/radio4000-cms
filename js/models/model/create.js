@@ -1,5 +1,4 @@
 import {
-	createModel,
 	onModel
 } from '../../firebase/api/index.js'
 
@@ -27,8 +26,11 @@ class ModelCreate extends HTMLElement {
 		if ($firebaseApp) {
 			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
 			$firebaseApp.addEventListener('userLoggedIn', this.handleUserLoggedIn, false)
-			this.addEventListener('modelChanged', this.handleModelChanged, false)
 		}
+	}
+
+	get formElement() {
+		return 'form-model'
 	}
 
 	disconnectedCallback() {
@@ -36,7 +38,7 @@ class ModelCreate extends HTMLElement {
 		if ($firebaseApp) {
 			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
 			$firebaseApp.removeEventListener('userLoggedIn', this.handleUserLoggedIn)
-			this.removeEventListener('modelChanged', this.handleModelChanged)
+			/* this.removeEventListener('modelSubmitted', this.handleModelChanged) */
 		}
 	}
 	handleDatabaseReady = ({detail}) => {
@@ -59,9 +61,16 @@ class ModelCreate extends HTMLElement {
 
 		let modelResponse
 		try {
-			modelResponse = await createModel(this.firebase, this.modelType, modelData)
+			modelResponse = await this.createModel(this.firebase, this.modelType, modelData)
 		} catch (error) {
 			console.log('Error creating model', error)
+			this.submitting = false
+			return
+		}
+
+
+		if (!modelResponse) {
+			console.log('Error creating model')
 			this.submitting = false
 			return
 		}
@@ -77,7 +86,20 @@ class ModelCreate extends HTMLElement {
 
 		this.submitting = false
 		this.model = model
+
+		try {
+			await this.afterCreateModel(this.model)
+		} catch (error) {
+			console.log('Error after model create', error)
+		}
+
 		this.render()
+	}
+
+	async afterCreateModel(model) {}
+
+	async createModel(firebaseInstance, modelType, modelData) {
+		console.log('Creating VOID model:', ...arguments)
 	}
 
 	render() {
@@ -85,18 +107,19 @@ class ModelCreate extends HTMLElement {
 		$component.innerHTML = ''
 
 		if (!this.user) {
-			const userMessage = document.createElement('p')
-			userMessage.innerText = `You need to be logged in to create new ${this.modelType || 'models'}.`
-			$component.appendChild(userMessage)
+			const $userMessage = document.createElement('p')
+			$userMessage.innerText = `You need to be logged in to create new ${this.modelType || 'models'}.`
+			$component.appendChild($userMessage)
 			return
 		}
 
-		const form = document.createElement('form-model')
+		const $form = document.createElement(this.formElement)
 		if (this.submitting) {
 			form.setAttribute('submitting', true)
 		}
-		form.setAttribute('submit-text', this.submitText || `New ${this.modelType || ''}`)
-		$component.appendChild(form)
+		$form.setAttribute('submit-text', this.submitText || `New ${this.modelType || ''}`)
+		$form.addEventListener('modelSubmitted', this.handleModelChanged, false)
+		$component.appendChild($form)
 
 		if (this.model) {
 			const $newModelItem = document.createElement('model-item')

@@ -3,6 +3,8 @@ import {
 	serializeItem
 } from './serializer.js'
 
+/* info: modelType is plural */
+
 /* firebase auth, user things */
 const onModels = (firebaseInstance, modelType = '' ) => {
 	if (!firebaseInstance || !modelType) return
@@ -55,11 +57,59 @@ const editModel = (firebaseInstance, modelType = '', modelId, modelData) => {
 	return modelRef.update(modelData)
 }
 
+/* https://stackoverflow.com/questions/34718668/firebase-timestamp-to-date-and-time */
+const getServerTime = async (firebaseInstance) => {
+	return await new Promise((resolve, reject) => {
+		try {
+			firebaseInstance.database().ref("/.info/serverTimeOffset").on('value', function(offset) {
+				var offsetVal = offset.val() || 0;
+				var serverTime = Date.now() + offsetVal;
+				resolve(serverTime)
+			})
+		} catch(error) {
+			reject(error)
+		}
+	})
+}
+
+const serializeNewModel = (modelData) => {
+	/* note the _ after pieces_ */
+	return {
+		id: modelData.path.pieces_[1]
+	}
+}
+
+const createChannel = async (firebaseInstance, modelData) => {
+	let serverTime
+	try {
+		serverTime = await getServerTime(firebaseInstance)
+	} catch(error) {
+		console.log('Cold not get time server', error)
+		return
+	}
+	modelData.created = serverTime
+	modelData.slug = modelData.title
+	modelData.isFeatured = false
+	console.log('model-data', modelData)
+
+	let newModel
+	try {
+		newModel = await createModel(firebaseInstance, 'channels', modelData).then(data => {
+			return serializeNewModel(data)
+		})
+	} catch (error) {
+		console.log('Error creating new channel model', error)
+		return
+	}
+	console.log('newModel', newModel)
+	return newModel
+}
+
 export {
   onModels,
 	onModel,
 	onModelQuery,
-	createModel,
 	deleteModel,
-	editModel
+	editModel,
+	createChannel
 }

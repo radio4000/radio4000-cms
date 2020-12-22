@@ -1,4 +1,4 @@
-import notify from '../notification/index.js'
+import {notify} from '../notification/index.js'
 import '../forms/form-email-password.js'
 
 import {

@@ -29,7 +29,7 @@ class ModelEdit extends HTMLElement {
 		if ($firebaseApp) {
 			$firebaseApp.addEventListener('firebaseReady', this.handleDatabaseReady, false)
 			$firebaseApp.addEventListener('userLoggedIn', this.handleUserLoggedIn, false)
-			this.addEventListener('modelChanged', this.handleModelChanged, false)
+			this.addEventListener('modelSubmitted', this.handleModelSubmitted, false)
 		}
 	}
 
@@ -38,7 +38,7 @@ class ModelEdit extends HTMLElement {
 		if ($firebaseApp) {
 			$firebaseApp.removeEventListener('firebaseReady', this.handleDatabaseReady)
 			$firebaseApp.removeEventListener('userLoggedIn', this.handleUserLoggedIn)
-			this.removeEventListener('modelChanged', this.handleModelChanged)
+			this.removeEventListener('modelSubmitted', this.handleModelSubmitted)
 		}
 	}
 
@@ -60,7 +60,7 @@ class ModelEdit extends HTMLElement {
 		this.render()
 	}
 
-	handleModelChanged = async ({detail}) => {
+	handleModelSubmitted = async ({detail}) => {
 		let model
 		try {
 			model = await editModel(this.firebase, this.modelType, this.modelId, detail)

@@ -1,5 +1,5 @@
 import {deleteUser} from './api/index.js'
-import notify from '../notification/index.js'
+import {notify} from '../notification/index.js'
 
 const template = document.createElement('template')
 template.innerHTML = `

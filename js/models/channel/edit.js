@@ -6,7 +6,6 @@ class ChannelEdit extends ModelEdit {
 	}
 }
 
-/* here as example; how to define a custom-element web component */
 customElements.define('channel-edit', ChannelEdit)
 
 export default ChannelEdit

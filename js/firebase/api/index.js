@@ -13,7 +13,7 @@ export {
   onModels,
 	onModel,
 	onModelQuery,
-	createModel,
+	editModel,
 	deleteModel,
-	editModel
+	createChannel,
 } from './database.js'
