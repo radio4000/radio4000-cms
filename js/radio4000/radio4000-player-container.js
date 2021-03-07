@@ -23,11 +23,13 @@ class Radio4000PlayerContainer extends HTMLElement {
 		const $buttonGroup = document.createElement('button-group')
 
 		const $buttonDeck = document.createElement('button')
-		$buttonDeck.innerText = 'Deck'
+		$buttonDeck.innerText = 'D'
+		$buttonDeck.title = '[D]eck'
 		$buttonDeck.onclick = this.handleDeck
 
 		const $buttonSmall = document.createElement('button')
-		$buttonSmall.innerText = 'Small'
+		$buttonSmall.innerText = 'S'
+		$buttonSmall.title = '[S]mall'
 		$buttonSmall.onclick = this.handleSmall
 
 		$buttonGroup.append($buttonDeck)

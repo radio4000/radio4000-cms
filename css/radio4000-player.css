@@ -4,23 +4,35 @@ radio4000-player {
 
 /* superseed defaults */
 radio4000-cms radio4000-player {
-		height: 100%;
-		flex-grow: 1;
+	height: 100%;
+	width: 100%;
+	min-width: 0;
+	flex-grow: 1;
 }
 
 
 /* container, for sizes */
 radio4000-player-container[size="deck"] {
+	width: auto;
+	height: 100%;
+	padding: 0.3rem;
 }
 
 radio4000-player-container[size="small"] {
 	position: fixed;
 	bottom: 0;
 	right: var(--unit-size);
+	max-width: 200px;
+}
+radio4000-player-container[size="small"] .Layout-main {
+	display: none;
 }
 
 radio4000-player-container {
 	position: relative;
+	max-width: 35vw;
+	width: 100%;
+	min-width: 200px;
 }
 
 radio4000-player-container button-group {
