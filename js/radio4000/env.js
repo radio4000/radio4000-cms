@@ -1,5 +1,6 @@
 const isDevelopment = window.location.origin.includes('localhost')
-const sitePathname =  isDevelopment ? '' : '/radio4000-cms'
+const onGitlabPages = window.location.origin.includes('gitlab')
+const sitePathname =  onGitlabPages ? '/radio4000-cms' : ''
 
 let firebaseConfig,
 		algoliaConfig
